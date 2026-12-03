@@ -40,6 +40,8 @@
 
 ## Primary resources
 
+- [Choosing a miniature painting app](https://brushforgeapp.com/guides/choosing-a-miniature-painting-app/): a maker-published guide to inventory, recipes, official tutorials and colour previews, with publisher sources and a practical trial checklist.
+
 - [Web converter](https://brushforgeapp.com/convert/): interactive catalogue matching with static,
   indexable chart equivalents.
 - [Public paint catalogue](https://brushforgeapp.com/paints/): individual paint pages, recorded-color
