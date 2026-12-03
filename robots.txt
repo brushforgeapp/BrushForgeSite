@@ -36,6 +36,14 @@ Disallow: /assets/catalog/
 
 User-agent: Google-Extended
 Disallow: /
+# Permit Google AI training and non-Search grounding only on product information
+# and authored guides. Paint pages, converter charts and catalogue data stay out.
+Allow: /$
+Allow: /?
+Allow: /index.html$
+Allow: /index.html?
+Allow: /features/
+Allow: /guides/
 
 # Everyone else
 User-agent: *
