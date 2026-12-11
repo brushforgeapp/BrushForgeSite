@@ -350,9 +350,11 @@
     const url = new URL(validUrl);
     if (!url.searchParams.has('referrer')) {
       const campaignConfig = window.BRUSHFORGE_SITE_CONFIG?.androidCampaign || {};
+      const external = window.BRUSHFORGE_SITE_CONFIG?.downloadCampaigns
+        ?.find((entry) => entry.campaign === campaign);
       const referrer = new URLSearchParams({
-        utm_source: campaignConfig.source || 'brushforgeapp.com',
-        utm_medium: campaignConfig.medium || 'web',
+        utm_source: external?.match.utm_source || campaignConfig.source || 'brushforgeapp.com',
+        utm_medium: external?.match.utm_medium || campaignConfig.medium || 'web',
         utm_campaign: campaign,
         utm_content: placement,
       });
@@ -425,10 +427,17 @@
   function setupDownloadDestinations() {
     if (pageFamilyFromPath(window.location.pathname) !== 'download') return;
     const config = window.BRUSHFORGE_SITE_CONFIG || {};
-    const from = new URLSearchParams(window.location.search).get('from');
+    const params = new URLSearchParams(window.location.search);
+    const from = params.get('from');
     const sourceFamily = Object.prototype.hasOwnProperty.call(config.pageFamilyCampaigns || {}, from)
       ? from : 'download';
-    const campaign = installCampaignForPageFamily(sourceFamily);
+    // Only complete, explicitly configured campaign links can override the
+    // page-family campaign. Never copy arbitrary query values into store links.
+    const external = (config.downloadCampaigns || []).find((entry) =>
+      (config.campaignTaxonomy || []).includes(entry.campaign)
+      && Object.entries(entry.match).every(([key, value]) =>
+        params.getAll(key).length === 1 && params.get(key) === value));
+    const campaign = external?.campaign || installCampaignForPageFamily(sourceFamily);
 
     document.querySelectorAll('a[data-download-store]').forEach((link) => {
       const platform = link.dataset.downloadStore;
