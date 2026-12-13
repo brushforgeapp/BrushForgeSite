@@ -10,7 +10,7 @@
   contain advertising.
 - App catalogue: 5,000+ paints, as confirmed by the owner on November 25, 2026.
   Individual ranges and feature availability can differ between Android and iOS.
-- Website catalogue: 3,630 canonical detail pages, 3,422 searchable paints and 702 preview records.
+- Website catalogue: 3,876 canonical detail pages, 3,667 searchable paints and 948 preview records.
   These describe the public website, not app inventory limits. Preview records remain labelled
   until their availability has been verified for the corresponding app release and platform.
   Expanding coverage is the current main focus, including direct collaboration with paint brands.
