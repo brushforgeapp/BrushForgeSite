@@ -433,10 +433,17 @@
       ? from : 'download';
     // Only complete, explicitly configured campaign links can override the
     // page-family campaign. Never copy arbitrary query values into store links.
-    const external = (config.downloadCampaigns || []).find((entry) =>
-      (config.campaignTaxonomy || []).includes(entry.campaign)
-      && Object.entries(entry.match).every(([key, value]) =>
-        params.getAll(key).length === 1 && params.get(key) === value));
+    const external = (config.downloadCampaigns || []).find((entry) => {
+      if (!(config.campaignTaxonomy || []).includes(entry.campaign)) return false;
+      if (entry.match.utm_medium === 'social') {
+        // The post identifier stays on the website. Only the configured
+        // platform token reaches the stores, including on QR scans.
+        const content = params.getAll('utm_content');
+        if (content.length !== 1 || !/^(?:bio|[0-9]{8}_[a-z0-9][a-z0-9_]{0,47})$/.test(content[0])) return false;
+      }
+      return Object.entries(entry.match).every(([key, value]) =>
+        params.getAll(key).length === 1 && params.get(key) === value);
+    });
     const campaign = external?.campaign || installCampaignForPageFamily(sourceFamily);
 
     document.querySelectorAll('a[data-download-store]').forEach((link) => {
@@ -638,7 +645,7 @@
           placement: link.dataset.analyticsPlacement,
           page_family: link.dataset.analyticsPageFamily,
           source_family: link.dataset.analyticsSourceFamily,
-          campaign: link.dataset.analyticsCampaign,
+          campaign: window.brushForgeAnalytics?.storeCampaign?.(link) ?? link.dataset.analyticsCampaign,
           source_brand: link.dataset.analyticsSourceBrand,
         });
         if (tracked) counted.add(link);
@@ -957,6 +964,7 @@
           viewTracked = true;
           analyticsTrack('install_prompt_view', {
             platform: device.platform,
+            campaign: window.brushForgeAnalytics?.storeCampaign?.(action),
             placement: currentOptions.placement,
             page_family: currentOptions.pageFamily,
           });
@@ -978,6 +986,7 @@
       if (!platform) return;
       analyticsTrack('app_store_click', {
         platform,
+        campaign: window.brushForgeAnalytics?.storeCampaign?.(action),
         placement: currentOptions.placement,
         page_family: currentOptions.pageFamily,
         source_brand: currentOptions.sourceBrand,
@@ -988,6 +997,7 @@
     dismissButton.addEventListener('click', () => {
       analyticsTrack('install_prompt_dismiss', {
         platform: device.platform,
+        campaign: window.brushForgeAnalytics?.storeCampaign?.(action),
         placement: currentOptions.placement,
         page_family: currentOptions.pageFamily,
       });

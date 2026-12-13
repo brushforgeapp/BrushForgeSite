@@ -246,6 +246,30 @@
     }
   }
 
+  // Read only the bounded campaign on the outgoing store URL. The same
+  // button can be embedded on several pages with different store tokens.
+  // Never send the link, the raw referrer, or the visitor's search string.
+  function storeCampaign(link) {
+    try {
+      var url = new URL(link.href, window.location.href);
+      var tokens;
+      if (url.origin === "https://apps.apple.com") {
+        tokens = url.searchParams.getAll("ct");
+      } else if (url.origin === "https://play.google.com" && url.pathname === "/store/apps/details") {
+        var refs = url.searchParams.getAll("referrer");
+        if (refs.length > 1) return undefined;
+        tokens = new URLSearchParams(refs[0] || "").getAll("utm_campaign");
+      } else {
+        return undefined;
+      }
+      if (tokens.length > 1) return undefined;
+      var candidate = tokens.length ? tokens[0] : link.dataset.analyticsCampaign;
+      return (siteConfig.campaignTaxonomy || []).includes(candidate) ? candidate : undefined;
+    } catch (_error) {
+      return undefined;
+    }
+  }
+
   function cleanProps(input) {
     var output = { page_family: pageFamily() };
     Object.entries(input || {}).forEach(function (entry) {
@@ -398,6 +422,7 @@
     closeSettings: closeSettings,
     getState: stateSnapshot,
     pageFamily: pageFamily,
+    storeCampaign: storeCampaign,
   });
   window.brushForgeOpenAnalyticsSettings = openSettings;
 
@@ -428,12 +453,13 @@
     if (!target) return;
 
     var explicitName = target.dataset.analyticsEvent;
+    var campaign = storeCampaign(target);
     if (explicitName) {
       send(explicitName, {
         platform: target.dataset.analyticsPlatform,
         placement: target.dataset.analyticsPlacement,
         source_family: target.dataset.analyticsSourceFamily,
-        campaign: target.dataset.analyticsCampaign,
+        campaign: campaign,
         source_brand: target.dataset.analyticsSourceBrand,
         target_brand: target.dataset.analyticsTargetBrand,
         feature: target.dataset.analyticsFeature,
@@ -451,6 +477,8 @@
         send("app_store_click", {
           platform: platform,
           placement: target.dataset.analyticsPlacement || pageFamily(),
+          campaign: campaign,
+          source_family: target.dataset.analyticsSourceFamily,
           source_brand: target.dataset.analyticsSourceBrand,
           target_brand: target.dataset.analyticsTargetBrand,
         });
