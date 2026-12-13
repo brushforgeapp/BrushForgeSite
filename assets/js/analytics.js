@@ -270,6 +270,93 @@
     }
   }
 
+  // Matched paint pages, December 2026. A label describes this page only.
+  function paintPageGroup(pathname) {
+    var match = /^\/paints\/citadel\/([a-z0-9-]+)\.html$/.exec(pathname);
+    if (!match) return;
+    switch (match[1]) {
+      case "ahriman-blue":
+      case "averland-sunset":
+      case "baneblade-brown":
+      case "bugman-glow":
+      case "cadian-fleshtone":
+      case "caledor-sky":
+      case "castellan-green":
+      case "castellax-bronze":
+      case "catachan-flesh":
+      case "celestra-grey":
+      case "corvus-black":
+      case "daemonette-hide":
+      case "dawnstone":
+      case "death-guard-green":
+      case "death-korps-drab":
+      case "dechala-lilac":
+      case "deepkin-flesh":
+      case "doombull-brown":
+      case "dryad-bark":
+      case "eshin-grey":
+      case "fulgrim-pink":
+      case "gal-vorbak-red":
+      case "grey-seer":
+      case "hoeth-blue":
+      case "iron-hands-steel":
+      case "iron-warriors":
+      case "kantor-blue":
+      case "khorne-red":
+      case "knight-questor-flesh":
+      case "liberator-gold":
+      case "lothern-blue":
+      case "morghast-bone":
+      case "mournfang-brown":
+      case "night-lords-blue":
+      case "nurgling-green":
+      case "ogryn-camo":
+      case "pallid-wych-flesh":
+      case "pink-horror":
+      case "rakarth-flesh":
+      case "retributor-armour":
+      case "runefang-steel":
+      case "runelord-brass":
+      case "russ-grey":
+      case "screamer-pink":
+      case "screaming-skull":
+      case "skarsnik-green":
+      case "skavenblight-dinge":
+      case "skrag-brown":
+      case "slaanesh-grey":
+      case "sons-of-horus-green":
+      case "squig-orange":
+      case "steel-legion-drab":
+      case "stormvermin-fur":
+      case "sycorax-bronze":
+      case "thunderhawk-blue":
+      case "ulthuan-grey":
+      case "ushabti-bone":
+      case "warplock-bronze":
+      case "wraithbone":
+      case "xv-88":
+      case "yriel-yellow":
+      case "zandri-dust":
+        return "rollout";
+      case "administratum-grey":
+      case "balor-brown":
+      case "balthasar-gold":
+      case "barak-nar-burgundy":
+      case "blue-horror":
+      case "calgar-blue":
+      case "caliban-green":
+      case "incubi-darkness":
+      case "karak-stone":
+      case "mephiston-red":
+      case "moot-green":
+      case "stegadon-scale-green":
+      case "stormhost-silver":
+      case "thousand-sons-blue":
+      case "wazdakka-red":
+        return "reference";
+    }
+  }
+
   function cleanProps(input) {
     var output = { page_family: pageFamily() };
     Object.entries(input || {}).forEach(function (entry) {
@@ -352,6 +439,10 @@
     var eventParams = cleanProps(props);
     if ((name === "app_store_click" || name === "store_cta_view")
       && !["android", "ios"].includes(eventParams.platform)) return false;
+    if (eventName === "page_view" || eventName === "store_cta_view" || eventName === "app_store_click") {
+      var group = paintPageGroup(window.location.pathname);
+      if (group) eventParams.paint_page_group = group;
+    }
     eventParams.send_to = measurementId;
     eventParams.page_location = privacySafeUrl();
     if (name === "pageview") eventParams.page_title = privacySafeTitle();
