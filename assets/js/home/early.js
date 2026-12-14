@@ -1,0 +1,1 @@
+{const c=document.documentElement.classList,u=navigator.userAgent;c.add('js');/android/i.test(u)?c.add('android'):(/iphone|ipad|ipod/i.test(u)||/mac/i.test(u)&&navigator.maxTouchPoints>1)&&c.add('ios')}
