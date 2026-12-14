@@ -63,4 +63,16 @@
  .bf-main:has(>.tp){padding-inline:12px}
  .tp-match{gap:7px}.tp-detail strong{font-size:.96rem}
 }
-
+.tp-invite { grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 28px; padding:20px; border:1px solid #735935; background:linear-gradient(115deg,#241e17,#171615 72%); border-radius:16px }
+.tp-invite[hidden] { display:none }
+.tp-invite>div:first-child { flex:1 1 420px }
+.tp-invite h2 { margin:0; color:var(--text); font:700 1.24rem/1.26 var(--font-display) }
+.tp-invite p { margin:7px 0 0; color:#d5cfc4; font-size:.96rem; line-height:1.55; max-width:60ch }
+.tp-stores { display:flex; flex-wrap:wrap; gap:10px }
+.tp-stores .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; margin:0; padding:10px 15px; font-size:.93rem }
+@media(max-width:650px){
+ .tp-invite{padding:16px;gap:12px}
+ .tp-invite h2{font-size:1.13rem}
+ .tp-stores{width:100%;gap:8px}
+ .tp-stores .btn{flex:1 1 auto;padding-inline:8px;font-size:.89rem}
+}

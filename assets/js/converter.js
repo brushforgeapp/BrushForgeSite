@@ -104,17 +104,21 @@
       .replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
   }
 
+  function paintQuery(value) {
+    return normalizeSearch(value).replace(/\b(?:warhammer|citadel)(?: colou?rs?)?(?: paints?)?\b/g, "citadel");
+  }
+
   function searchBucket(value) {
     // Every indexed word contributes its two-character prefix. Anchor on a
     // complete search word, never on characters joined across word boundaries.
-    var word = normalizeSearch(value).split(" ").find(function (token) {
+    var word = paintQuery(value).split(" ").find(function (token) {
       return token.length >= 2;
     });
     return word ? word.slice(0, 2) : "";
   }
 
   function searchScore(paint, value) {
-    var query = normalizeSearch(value);
+    var query = paintQuery(value);
     if (!query) return -1;
     var name = normalizeSearch(paint.name);
     var code = normalizeSearch(paint.code);
@@ -1352,9 +1356,17 @@
 
     function applyFilters() {
       var text = query.value.trim().toLowerCase();
+      var isCitadel = root.dataset.searchBrand === "citadel";
+      var alias = isCitadel && /\b(?:citadel|warhammer)\b/.test(text);
+      var terms = alias ? paintQuery(text).split(" ").filter(function (word) {
+        return word !== "citadel";
+      }) : null;
       var shown = 0;
       rows.forEach(function (row) {
-        var visible = (!text || row.getAttribute("data-search").indexOf(text) >= 0)
+        var key = row.getAttribute("data-search");
+        var visible = (terms ? terms.every(function (term) {
+          return normalizeSearch(key).indexOf(term) >= 0;
+        }) : !text || key.indexOf(text) >= 0)
           && (!line.value || row.getAttribute("data-line") === line.value)
           && (!pool.value || row.getAttribute("data-pool") === pool.value)
           && (!listingStatus.value || row.getAttribute("data-reco") === listingStatus.value);

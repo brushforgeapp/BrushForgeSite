@@ -80,8 +80,22 @@
       watcher.observe(card);
     }
   }
+  const invite = root.querySelector('.tp-invite');
+  const phone = matchMedia('(max-width:650px)');
+  const tablet = matchMedia('(max-width:950px)');
+  function placeInvite() {
+    if (!invite) return;
+    const visible = cards.filter(card => !card.hidden);
+    invite.hidden = !visible.length;
+    if (invite.hidden) return;
+    const columns = phone.matches ? 1 : tablet.matches ? 2 : 3;
+    const last = visible[Math.min(visible.length, columns) - 1];
+    if (last.nextElementSibling !== invite) last.after(invite);
+  }
+  phone.addEventListener('change', placeInvite);
+  tablet.addEventListener('change', placeInvite);
   function filter(brandChanged) {
-    const terms = normal(search.value).split(' ').filter(Boolean);
+    const terms = normal(search.value).replace(/\b(?:warhammer|citadel)(?: colou?rs?)?(?: paints?)?\b/g, 'citadel').split(' ').filter(Boolean);
     let count = 0;
     for (const card of cards) {
       const family = card.dataset.family;
@@ -100,6 +114,7 @@
     }
     status.textContent = count===30 ? '30 families · 150 paints' : count ? count+(count===1?' family':' families') : 'No matches. Try a shorter name.';
     reset.hidden=!search.value;
+    placeInvite();
   }
   for(const card of cards){
     for (const a of card.querySelectorAll('[data-tone]')){
