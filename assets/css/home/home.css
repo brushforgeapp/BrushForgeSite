@@ -227,3 +227,8 @@ p.mid{margin-inline:auto}
 .sec .row+.row,#more .row+.row{margin-top:52px;padding-top:52px;border-top:1px solid #f4ebdd21}
 .cook{gap:22px}
 }
+.who a{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}.who a:hover{color:var(--cream)}
+/* artist credit on the recipe photo; hidden photos keep their links out of reach */
+.shot figure.on{visibility:visible;transition:opacity .55s}.shot figure:not(.on){visibility:hidden;transition:opacity .55s,visibility 0s .55s}
+.cr{position:absolute;top:12px;left:12px;z-index:3;display:flex;align-items:center;gap:6px;max-width:calc(100% - 24px);padding:6px 12px;border-radius:99px;background:#0a0c10c7;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid #f4ebdd2e;font-size:13.5px;line-height:1.2;color:var(--soft)}
+.cr b,.cr a{color:var(--gold);font-weight:600}.cr a{display:inline-flex;align-items:center;gap:5px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;min-height:24px}.cr a:hover{color:var(--cream)}.cr svg{width:15px;height:15px;flex:none}
