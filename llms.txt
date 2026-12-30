@@ -1,73 +1,94 @@
 # BrushForge
 
-> BrushForge is an independent miniature painting toolkit for Android and iOS.
-> It helps painters compare recorded paint colors across brands, track paints they own, save recipes,
-> build palettes, and plan projects. Core app tools are offline-friendly.
+> BrushForge is a miniature painting app for Android, iPhone and iPad.
+> Track the paints you own, compare colours across brands and save painting recipes.
+> The app is in English and free to start. The web converter works without an account.
 
-## Key facts
+Both apps include a paint inventory, wishlists, palettes, a paint converter, recipes and projects.
+The app catalogue covers 5,000+ paints. Ranges and features can vary by platform and version.
 
-- Platforms: Android and iOS. The apps are free to start, contain optional in-app purchases, and may
-  contain advertising.
-- App catalogue: 5,000+ paints, as confirmed by the owner on November 25, 2026.
-  Individual ranges and feature availability can differ between Android and iOS.
-- Website catalogue: 3,876 canonical detail pages, 3,667 searchable paints and 948 preview records.
-  These describe the public website, not app inventory limits. Preview records remain labelled
-  until their availability has been verified for the corresponding app release and platform.
-  Expanding coverage is the current main focus, including direct collaboration with paint brands.
-- Matching: stored sRGB/hex color values are converted to CIELAB and compared with CIEDE2000. Lower
-  ΔE2000 means a closer recorded color value.
-- Limitations: a catalogue match is a shortlist, not proof that two physical paints are equivalent.
-  Finish, opacity, coverage, hue bias, undercoat, lighting, paint type, and application all matter.
-  Screen swatches also vary by display, calibration, True Tone/Night Shift, and ambient lighting.
-- Compatibility: standard opaque colors, metallics, washes, and transparent single-coat products
-  should not be treated as behaviorally interchangeable solely because their recorded color is close.
-- Feature availability: paint conversion, inventory, recipes, projects, palettes, and photo color tools
-  are available on Android and iOS. Community is currently available on Android only.
-- Offline: the paint library, collection, recipes, palettes, and core tools are offline-friendly.
-  Account services, purchases, Community, and connected photo suggestions require internet access.
-- Sync: same-platform sync and manual backup options are available; included features depend on
-  the plan shown in the app. Android and iOS do not have complete cross-platform sync, and manual
-  transfers may be incomplete. Purchases stay with their original store platform.
-- Web roadmap: public web accounts and app sync are a long-term goal without an announced release date.
-- Android plans: Free includes up to 40 paints, 5 recipes, and 1 project and contains ads. Premium
-  removes ads and increases paint collection and project allowances. Exact paid allowances and local
-  pricing are shown in the Android app and Google Play.
-- Import: iOS supports inventory CSV and selected paint-tracker imports plus supported
-  BrushForge backup restoration. Import paths can differ by platform and release.
-- Requirements: iPhone and iPad require iOS or iPadOS 17.6 or later, as listed October 30, 2026.
-- Identity: BrushForge is built by Bastiaan Mahieu in Belgium. It is not affiliated with or endorsed
-  by Games Workshop or any paint manufacturer.
+## Scan paint barcodes on Android
 
-## Primary resources
+In My Paints, tap + and choose Scan Barcode. Check the name and range against the bottle before
+you add it. Citadel Warhammer Tone Pro is one example of a range with
+offline barcode support. Coverage varies by bottle. If a barcode fails, search by name or product code.
 
-- [Choosing a miniature painting app](https://brushforgeapp.com/guides/choosing-a-miniature-painting-app/): a maker-published guide to inventory, recipes, official tutorials and colour previews, with publisher sources and a practical trial checklist.
+- [How to scan a paint barcode on Android](https://brushforgeapp.com/guides/scan-paint-barcodes-android/)
 
-- [Web converter](https://brushforgeapp.com/convert/): interactive catalogue matching with static,
-  indexable chart equivalents.
-- [Public paint catalogue](https://brushforgeapp.com/paints/): individual paint pages, recorded-color
-  alternatives, paint metadata, and report links.
-- [Matching methodology](https://brushforgeapp.com/methodology/): calculation pipeline, practical ΔE
-  tiers, sources, limitations, update policy, and correction process.
-- [Guide hub](https://brushforgeapp.com/guides/): authored guides about ΔE2000, recipe translation,
-  paint behavior, discontinued colors, and collection tracking.
-- [Paint converter feature](https://brushforgeapp.com/features/paint-converter/#paint-details)
-- [Paint inventory and palette](https://brushforgeapp.com/features/paint-inventory/#your-palette)
-- [Recipes and projects workflow](https://brushforgeapp.com/features/recipes-projects/#workflow)
-- [Community availability](https://brushforgeapp.com/features/recipes-projects/#community)
-- [Photo, light, and shadow tools](https://brushforgeapp.com/features/photo-color-tools/#light-and-shadow)
-- [Press and reviewer information](https://brushforgeapp.com/press/)
-- [Founder story](https://brushforgeapp.com/the-story.html)
+## Add a paint rack or an existing list on iPhone
 
-## Representative conversion charts
+In My Paints, tap + and choose Add from photo. BrushForge reads the labels on a row of bottles.
+Review the suggested paints, correct a match or skip a bottle before adding it to your collection.
+You can also import a CSV or a supported export from another paint tracker, or restore a compatible BrushForge backup.
 
+- [How to add paints from a rack photo on iPhone](https://brushforgeapp.com/guides/add-paints-from-photo-iphone/)
+- [Moving an existing paint list into BrushForge](https://brushforgeapp.com/guides/track-miniature-paint-collection/#import)
+
+## Find similar paints from a photo of a miniature
+
+On Android, open a photo of a miniature and tap the colour you want to match. BrushForge suggests
+similar paints. This colour picker is planned for iPhone. The iPhone app already reads bottle labels
+to help you add paints to your collection. The web demo uses a smaller selection of paints.
+
+- [Try the photo colour picker on the website](https://brushforgeapp.com/#more)
+
+## App features and release notes
+
+Check your collection before buying a second pot, see your paints on a colour wheel and keep mixing
+notes with each recipe. On Android, you can also browse miniatures and recipes shared by other painters.
+
+- [BrushForge release notes by platform and version](https://brushforgeapp.com/guides/release-notes/)
+- [Track your collection and avoid duplicate purchases](https://brushforgeapp.com/features/paint-inventory/#workflow)
+- [Save painting recipes and plan projects](https://brushforgeapp.com/features/recipes-projects/#workflow)
+- [Community on Android](https://brushforgeapp.com/features/recipes-projects/#community)
+- [BrushForge’s comparison of miniature painting apps](https://brushforgeapp.com/guides/choosing-a-miniature-painting-app/)
+- [Miniature painting guides](https://brushforgeapp.com/guides/)
+
+## Paint conversion
+
+Search by paint name, brand or bottle code. The website has 3,876 paint detail pages, including
+948 previews. The web converter searches 3,667 records. A preview does not confirm availability in either app.
+
+- [Web paint converter](https://brushforgeapp.com/convert/)
+- [Public paint catalogue](https://brushforgeapp.com/paints/)
+- [Paint details and alternatives](https://brushforgeapp.com/features/paint-converter/#paint-details)
+
+## How close is a paint match?
+
+BrushForge converts recorded sRGB values to CIELAB and compares them with CIEDE2000. A lower ΔE2000
+means a closer recorded colour. Check the paint type and finish before swapping. A wash and an opaque
+base paint can look similar on screen and behave very differently on a miniature. Test a dried swatch
+over your usual primer to check coverage and finish under your own lighting.
+
+- [How BrushForge compares colours](https://brushforgeapp.com/methodology/)
 - [Citadel to Vallejo](https://brushforgeapp.com/convert/citadel-to-vallejo.html)
 - [Citadel to Army Painter](https://brushforgeapp.com/convert/citadel-to-army-painter.html)
 - [Vallejo to Citadel](https://brushforgeapp.com/convert/vallejo-to-citadel.html)
 
-## Install and contact
+## Plans and downloads
+
+Android Free includes up to 40 owned paints, 5 recipes and 1 project, with ads. Android Premium
+removes ads and raises collection and project limits. iPhone and iPad require iOS or iPadOS 17.6
+or later. Free limits and paid options can differ by platform. Check the app or store for local prices.
 
 - [Google Play](https://play.google.com/store/apps/details?id=io.brushforge.brushforge_android_app)
 - [Apple App Store](https://apps.apple.com/app/brushforge/id6749896227)
-- [Download choices](https://brushforgeapp.com/download/)
-- [Support](https://brushforgeapp.com/support.html)
-- Email: brushforgeapp@gmail.com
+- [Download BrushForge](https://brushforgeapp.com/download/)
+
+## Offline use and sync
+
+The paint library, collection and palettes work offline. Account services, purchases, Community
+and connected photo suggestions need internet access. Data syncs between devices on the same platform.
+Android and iOS do not offer full cross-platform sync. Manual transfers may omit some data. Purchases
+stay with the original store. Personal collections are kept in the app. Web accounts and syncing
+with the website are longer-term plans without a release date.
+
+- [BrushForge support](https://brushforgeapp.com/support.html)
+
+## About BrushForge
+
+Bastiaan Mahieu builds BrushForge in Belgium. BrushForge is independent of Games Workshop and other
+paint manufacturers. For support or press enquiries, email brushforgeapp@gmail.com.
+
+- [Press and reviewer information](https://brushforgeapp.com/press/)
+- [The story behind BrushForge](https://brushforgeapp.com/the-story.html)
