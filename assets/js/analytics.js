@@ -23,6 +23,7 @@
     "pricing_view",
     "feature_card_click",
     "story_open",
+    "social_click",
   ]);
   var ALLOWED_PROPS = new Set([
     "platform",
