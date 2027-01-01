@@ -1,0 +1,20 @@
+.bf-ex{padding:clamp(16px,3vw,26px);background:#10182b;border:1px solid #80694866;border-radius:20px;margin-block:1.25rem 2rem;color:#fcf2dc;scroll-margin-top:16px}
+.bf-ex h3{margin:0 0 .45rem;font-size:clamp(22px,3vw,30px);line-height:1.25;color:#ffdd97}
+.bf-ex .mini{font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;color:#f1ce85;font-weight:700}
+.bf-ex .bottles{display:flex;flex-direction:column;gap:0;margin:18px 0 0;padding:0}
+.bf-ex .btl{display:flex;align-items:center;border-top:1px solid #ffffff24;gap:10px;padding:12px 0}
+.bf-ex .btl .dot{display:block;width:34px;height:34px;flex-shrink:0;border:1px solid #ffffff38;border-radius:10px}
+.bf-ex .btl span{font-size:15px;line-height:1.42}
+.bf-ex .btl b{font-weight:650}
+.bf-ex .btl small{margin-left:auto;font-size:13px;white-space:nowrap;color:#c5d4eb}
+.bf-ex .destination{background:#20324d;border-radius:10px;padding:14px;border:0;margin-bottom:12px}
+.bf-ex p:last-child{margin-bottom:0}
+.bf-ex .info{color:#c6d0df;font-size:14px}
+.bf-ex span{overflow-wrap:anywhere}
+
+@media(max-width:480px){.bf-ex .btl .dot{width:26px;height:26px}
+.bf-ex .btl{gap:8px}
+.bf-ex .btl span{font-size:14px}
+.bf-ex .destination{padding:12px 9px}
+.bf-ex .btl small{font-size:12px}
+}
