@@ -33,6 +33,9 @@
   <script defer src="/assets/js/site-config.js"></script>
   <script defer src="/assets/js/analytics.js"></script>
   <script defer src="/assets/js/site.js"></script>
+  <link rel="preload" href="/assets/fonts/home/eczar-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/home/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/painting-tools.css?v=ce3ca5e0b35e">
 </head>
 <body data-page-family="content">
   <header class="header"><div class="container nav">
@@ -42,50 +45,111 @@
   </div></header>
   <main class="content-main">
     <div class="content-shell"><nav class="content-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Features</span></nav></div>
-    <section class="content-hero"><div class="content-shell content-hero-inner">
-      <span class="content-eyebrow">Painting toolkit</span>
-      <h1>Take a paint from search to finished miniature.</h1>
-      <p class="lede">BrushForge connects paint matching, collection tracking, palettes, recipes, projects, and photo color tools so useful information stays with the work.</p>
-      <div class="content-actions"><a class="btn primary" href="/convert/">Try the web converter</a><a class="btn" href="/download/?from=feature" data-analytics-event="download_page_open" data-analytics-placement="feature_hub_hero" data-analytics-page-family="feature">Use the complete toolkit</a></div>
-      <ul class="content-proof" aria-label="Product facts"><li>5,000+ paints and growing</li><li>iOS &amp; Android</li><li>Core tools work offline</li><li>Free to start</li></ul>
-    </div></section>
-    <section class="content-section"><div class="content-shell">
-      <span class="content-eyebrow">Explore the workflow</span>
-      <h2 class="h2">Choose where you want to begin.</h2>
-      <p class="feature-hub-intro">Find a substitute, check which paints you own or save the steps you used on a miniature.
-</p>
-      <div class="feature-hub-grid">
-        <article class="feature-hub-card">
-          <a class="feature-hub-media" href="/features/paint-converter/" data-analytics-event="feature_card_click" data-analytics-feature="paint_converter" data-analytics-placement="feature_hub">
-            <picture><source type="image/avif" srcset="/assets/images/android-paint-detail-480.avif 480w, /assets/images/android-paint-detail-800.avif 800w" sizes="(max-width: 620px) calc(100vw - 64px), 420px"><source type="image/webp" srcset="/assets/images/android-paint-detail-480.webp 480w, /assets/images/android-paint-detail-800.webp 800w" sizes="(max-width: 620px) calc(100vw - 64px), 420px"><img src="/assets/images/android-paint-detail.png" alt="BrushForge paint detail screen with color information and paint relationships" width="1280" height="2642" loading="lazy" decoding="async"></picture>
-          </a>
-          <div class="feature-hub-copy"><span class="content-eyebrow">Paint converter</span><h3>Know the paint, not just the swatch.</h3><p>Compare catalogue colors across brands, then review the paint type, finish, range, highlight, shadow, and complementary suggestions before choosing a substitute.</p><a href="/features/paint-converter/" class="text-link" data-analytics-event="feature_card_click" data-analytics-feature="paint_converter" data-analytics-placement="feature_hub">Explore paint matching</a></div>
-        </article>
-        <article class="feature-hub-card" data-install-trigger>
-          <a class="feature-hub-media" href="/features/paint-inventory/" data-analytics-event="feature_card_click" data-analytics-feature="paint_inventory" data-analytics-placement="feature_hub">
-            <picture><source type="image/avif" srcset="/assets/images/android-color-wheel-480.avif 480w, /assets/images/android-color-wheel-800.avif 800w" sizes="(max-width: 620px) calc(100vw - 64px), 420px"><source type="image/webp" srcset="/assets/images/android-color-wheel-480.webp 480w, /assets/images/android-color-wheel-800.webp 800w" sizes="(max-width: 620px) calc(100vw - 64px), 420px"><img src="/assets/images/android-color-wheel.png" alt="BrushForge Your Palette color wheel showing owned paints by hue" width="1280" height="2642" loading="lazy" decoding="async"></picture>
-          </a>
-          <div class="feature-hub-copy"><span class="content-eyebrow">Collection and palette</span><h3>See what your collection can do.</h3><p>Track owned and wishlisted paints, spot gaps around the color wheel, and judge suggestions in the context of what is already on your shelf.</p><a href="/features/paint-inventory/" class="text-link" data-analytics-event="feature_card_click" data-analytics-feature="paint_inventory" data-analytics-placement="feature_hub">Explore collection tools</a></div>
-        </article>
-        <article class="feature-hub-card">
-          <a class="feature-hub-media" href="/features/recipes-projects/" data-analytics-event="feature_card_click" data-analytics-feature="recipes_projects" data-analytics-placement="feature_hub">
-            <picture><source type="image/avif" srcset="/assets/images/android-recipes-2-480.avif 480w, /assets/images/android-recipes-2-800.avif 800w" sizes="(max-width: 620px) calc(100vw - 64px), 420px"><source type="image/webp" srcset="/assets/images/android-recipes-2-480.webp 480w, /assets/images/android-recipes-2-800.webp 800w" sizes="(max-width: 620px) calc(100vw - 64px), 420px"><img src="/assets/images/android-recipes-2.png" alt="BrushForge recipe with ordered paint steps and notes" width="1280" height="2642" loading="lazy" decoding="async"></picture>
-          </a>
-          <div class="feature-hub-copy"><span class="content-eyebrow">Recipes and projects</span><h3>Save the method and keep moving.</h3><p>Keep ordered steps, paints, notes, and reference photos together. Attach the recipe to a project so you can return without reconstructing the process.</p><a href="/features/recipes-projects/" class="text-link" data-analytics-event="feature_card_click" data-analytics-feature="recipes_projects" data-analytics-placement="feature_hub">Explore recipes and projects</a></div>
-        </article>
-        <article class="feature-hub-card">
-          <a class="feature-hub-media" href="/features/photo-color-tools/" data-analytics-event="feature_card_click" data-analytics-feature="photo_color_tools" data-analytics-placement="feature_hub">
-            <picture><source type="image/avif" srcset="/assets/images/android-tools-2-480.avif 480w, /assets/images/android-tools-2-800.avif 800w" sizes="(max-width: 620px) calc(100vw - 64px), 420px"><source type="image/webp" srcset="/assets/images/android-tools-2-480.webp 480w, /assets/images/android-tools-2-800.webp 800w" sizes="(max-width: 620px) calc(100vw - 64px), 420px"><img src="/assets/images/android-tools-2.png" alt="BrushForge light and shadow view for a miniature reference photo" width="1280" height="2642" loading="lazy" decoding="async"></picture>
-          </a>
-          <div class="feature-hub-copy"><span class="content-eyebrow">Photo color tools</span><h3>What are you photographing?
-</h3><p>On Android, tap a colour in a photo of a miniature to find similar paints. On iPhone, photograph the labels on your paint rack to add bottles to your collection.
-</p><a href="/features/photo-color-tools/" class="text-link" data-analytics-event="feature_card_click" data-analytics-feature="photo_color_tools" data-analytics-placement="feature_hub">Explore colour matching on Android
-</a></div>
-        </article>
+    <section class="bf-tools" aria-labelledby="tools-title">
+      <div class="content-shell bf-workbench">
+        <div class="bf-intro">
+          <p class="bf-label">Miniature painting tools · Android &amp; iOS</p>
+          <h1 id="tools-title">Pick a paint. <em>What goes with it?</em></h1>
+          <p class="bf-lead">Open a paint and see which colours to try in the folds, along the edges or on a detail you want to stand out.</p>
+          <div class="bf-study">
+            <h2>Painting a cloak with Mephiston Red?</h2>
+            <ol>
+              <li><span>Shadow</span><strong>Wine Red</strong><small>Deep folds</small></li>
+              <li><span>Highlight</span><strong>Brown Rose</strong><small>Raised edges</small></li>
+              <li><span>Complementary</span><strong>Turquoise</strong><small>Contrasting trim</small></li>
+            </ol>
+            <p>Try AK Interactive Wine Red and Brown Rose for the fabric. A touch of Pro Acryl Turquoise on the clasp gives you a complementary colour.</p>
+          </div>
+          <p class="bf-caveat">Screen colours are approximate. Test a swatch first.</p>
+          <div class="content-actions"><a class="btn primary" href="/convert/">Try the web converter</a><a class="btn" href="/download/?from=feature" data-analytics-event="download_page_open" data-analytics-placement="feature_hub_hero" data-analytics-page-family="feature">Get BrushForge free</a></div>
+          <p class="bf-meta">5,000+ paints · Core tools work offline · In English</p>
+        </div>
+        <fieldset class="bf-gallery">
+          <legend class="bf-sr">Explore Mephiston Red in the app</legend>
+          <div class="bf-selected"><i aria-hidden="true"></i><div><strong>Mephiston Red</strong><small>Citadel · Base · Matte</small></div></div>
+          <input class="bf-sr" id="show-wheel" type="radio" name="paint-view" checked>
+          <label for="show-wheel">Wheel</label>
+          <input class="bf-sr" id="show-layer" type="radio" name="paint-view">
+          <label for="show-layer">Shading</label>
+          <input class="bf-sr" id="show-pair" type="radio" name="paint-view">
+          <label for="show-pair">Contrast</label>
+          <figure class="bf-wheel">
+            <a href="/assets/images/ios-mephiston-wheel.jpg" aria-label="View the full iPhone harmony wheel screenshot"><img src="/assets/images/ios-mephiston-wheel.jpg" alt="The iPhone harmony wheel shows the highlights and shadows near red and complementary colours opposite them." width="768" height="1669" fetchpriority="high"></a>
+            <figcaption>Harmony wheel on iPhone</figcaption>
+          </figure>
+          <figure class="bf-layer">
+            <a href="/assets/images/android-mephiston-layers.jpg" aria-label="View the full Android shading screenshot"><img src="/assets/images/android-mephiston-layers.jpg" alt="BrushForge on Android suggests Brown Rose for a highlight and Wine Red or Nocturnal Red for shadows." width="768" height="1706" loading="lazy" decoding="async"></a>
+            <figcaption>Highlights and shadows on Android</figcaption>
+          </figure>
+          <figure class="bf-pair">
+            <a href="/assets/images/android-mephiston-complements.jpg" aria-label="View the full Android complementary colours screenshot"><img src="/assets/images/android-mephiston-complements.jpg" alt="Turquoise, Wolf Grey and Skyshard appear among the complementary colours for Mephiston Red." width="768" height="1706" loading="lazy" decoding="async"></a>
+            <figcaption>Complementary colours on Android</figcaption>
+          </figure>
+        </fieldset>
       </div>
-      <div class="content-callout"><strong>The catalogue is a starting point, not a finish line</strong>The paint library already covers more than 5,000 paints. Expanding and correcting it is a main focus, including collaboration with paint brands where possible.</div>
+      <div class="content-shell bf-knowledge">
+        <div><h2>Read the label</h2><p>Check the range, type, finish and colour family. Save a note about how you thinned the paint or how it dried over your primer.</p></div>
+        <div><h2>Plan the next layer</h2><p>For compatible paints, switch between layering and washes or glazes to see suggestions for highlights and shadows.</p></div>
+        <div><h2>Change the mood</h2><p>Try a warmer red for firelight or a cooler one for shade. Use the harmony wheel to find neighbouring colours or a contrasting accent.</p></div>
+      </div>
+    </section>
+    <section class="bf-tools bf-kit" aria-labelledby="where-to-start">
+      <div class="content-shell">
+        <p class="bf-label">At the painting desk</p>
+        <h2 id="where-to-start">From the first coat to the next squad.</h2>
+        <div class="bf-tool-list">
+          <article>
+            <a class="feature-hub-media" href="/features/paint-converter/" data-analytics-event="feature_card_click" data-analytics-feature="paint_converter" data-analytics-placement="feature_hub"><picture><source type="image/avif" srcset="/assets/images/android-paint-detail-480.avif 480w, /assets/images/android-paint-detail-800.avif 800w" sizes="(max-width: 620px) 138px, 180px"><source type="image/webp" srcset="/assets/images/android-paint-detail-480.webp 480w, /assets/images/android-paint-detail-800.webp 800w" sizes="(max-width: 620px) 138px, 180px"><img src="/assets/images/android-paint-detail.png" alt="Android paint details with Owned, Wishlist and Almost empty controls" width="1280" height="2642" loading="lazy" decoding="async"></picture></a>
+            <div><p class="bf-label">Paint converter</p><h3>Out of a colour halfway through?</h3>
+            <p>Look up a paint by name or code, compare alternatives across brands and check the finish before you swap.</p>
+            <a href="/features/paint-converter/" class="text-link" data-analytics-event="feature_card_click" data-analytics-feature="paint_converter" data-analytics-placement="feature_hub">Compare paints</a></div>
+          </article>
+          <article data-install-trigger>
+            <a class="feature-hub-media" href="/features/paint-inventory/" data-analytics-event="feature_card_click" data-analytics-feature="paint_inventory" data-analytics-placement="feature_hub"><picture><source type="image/avif" srcset="/assets/images/android-color-wheel-480.avif 480w, /assets/images/android-color-wheel-800.avif 800w" sizes="(max-width: 620px) 138px, 180px"><source type="image/webp" srcset="/assets/images/android-color-wheel-480.webp 480w, /assets/images/android-color-wheel-800.webp 800w" sizes="(max-width: 620px) 138px, 180px"><img src="/assets/images/android-color-wheel.png" alt="BrushForge Your Palette color wheel showing owned paints by hue" width="1280" height="2642" loading="lazy" decoding="async"></picture></a>
+            <div><p class="bf-label">Collection &amp; colour wheel</p><h3>Do I own that blue already?</h3>
+            <p>Check your collection in the shop, even offline. Keep a wishlist and see where your colours sit on the wheel. On Android you can also flag a bottle as almost empty.</p>
+            <a href="/features/paint-inventory/" class="text-link" data-analytics-event="feature_card_click" data-analytics-feature="paint_inventory" data-analytics-placement="feature_hub">Organise your paint rack</a></div>
+          </article>
+          <article>
+            <a class="feature-hub-media" href="/features/recipes-projects/" data-analytics-event="feature_card_click" data-analytics-feature="recipes_projects" data-analytics-placement="feature_hub"><picture><source type="image/avif" srcset="/assets/images/android-recipes-2-480.avif 480w, /assets/images/android-recipes-2-800.avif 800w" sizes="(max-width: 620px) 138px, 180px"><source type="image/webp" srcset="/assets/images/android-recipes-2-480.webp 480w, /assets/images/android-recipes-2-800.webp 800w" sizes="(max-width: 620px) 138px, 180px"><img src="/assets/images/android-recipes-2.png" alt="BrushForge recipe with ordered paint steps and notes" width="1280" height="2642" loading="lazy" decoding="async"></picture></a>
+            <div><p class="bf-label">Recipes &amp; projects</p><h3>How did I paint that armour?</h3>
+            <p>Save the mix and the order of your layers so the next squad matches the first. On Android, sign in to organise your projects. On iPhone, group your paints into palettes.</p>
+            <a href="/features/recipes-projects/" class="text-link" data-analytics-event="feature_card_click" data-analytics-feature="recipes_projects" data-analytics-placement="feature_hub">See how recipes work</a></div>
+          </article>
+          <article>
+            <a class="feature-hub-media" href="/features/photo-color-tools/" data-analytics-event="feature_card_click" data-analytics-feature="photo_color_tools" data-analytics-placement="feature_hub"><picture><source type="image/avif" srcset="/assets/images/android-tools-2-480.avif 480w, /assets/images/android-tools-2-800.avif 800w" sizes="(max-width: 620px) 138px, 180px"><source type="image/webp" srcset="/assets/images/android-tools-2-480.webp 480w, /assets/images/android-tools-2-800.webp 800w" sizes="(max-width: 620px) 138px, 180px"><img src="/assets/images/android-tools-2.png" alt="BrushForge light and shadow view for a miniature reference photo" width="1280" height="2642" loading="lazy" decoding="async"></picture></a>
+            <div><p class="bf-label">Photo tools</p><h3>Where should the light fall?</h3>
+            <p>On Android, check highlights and shadows in black and white, or tap a colour in a photo to find similar paints. On iPhone, photograph bottle labels to add paints.</p>
+            <a href="/features/photo-color-tools/" class="text-link" data-analytics-event="feature_card_click" data-analytics-feature="photo_color_tools" data-analytics-placement="feature_hub">Explore photo tools</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="bf-tools bf-import" aria-labelledby="starting-rack"><div class="content-shell">
+      <p class="bf-label">Already have a shelf full of paints?</p>
+      <h2 id="starting-rack">Skip the typing.</h2>
+      <div class="bf-methods">
+        <div><h3>Scan a barcode on Android</h3><p>Scan a supported bottle and check the name and range before you add it. If the code isn’t recognised, search by name or number.</p>
+        <a href="/guides/scan-paint-barcodes-android/">How to scan a barcode</a></div>
+        <div><h3>Photograph a row of bottles on iPhone</h3><p>Turn the labels towards the camera, take a photo and check the suggestions. If you already have a spreadsheet, you can <a href="/guides/track-miniature-paint-collection/#import">import a CSV</a> instead.</p>
+        <a href="/guides/add-paints-from-photo-iphone/">How to add paints from a photo</a></div>
+      </div>
     </div></section>
-    <section class="content-section" data-install-zone><div class="content-shell"><div class="content-cta"><h2>Keep the useful parts of a painting session together.</h2><p>BrushForge is free to start on Android and iOS. Core collection, recipe, palette, and project tools remain available offline.</p><div class="content-actions"><a class="btn primary" href="/download/?from=feature" data-analytics-event="download_page_open" data-analytics-placement="feature_hub_final" data-analytics-page-family="feature">Download BrushForge</a><a class="btn" href="/the-story.html" data-analytics-event="story_open" data-analytics-placement="feature_hub_final">Read why I built it</a></div></div></div></section>
+    <section class="bf-tools bf-painters" aria-labelledby="build-next"><div class="content-shell">
+      <picture><source type="image/avif" srcset="/assets/images/home/md-desk-on-800.avif 800w, /assets/images/home/md-desk-on-1440.avif 1440w" sizes="(max-width:760px) 90vw, 430px"><img src="/assets/images/home/md-desk-on.jpg" width="1600" height="1185" alt="Bas’s miniature painting desk with bottles on the shelves and a lamp over the work mat" loading="lazy" decoding="async"></picture>
+      <div><p class="bf-label">A note from Bas, the painter behind BrushForge</p>
+        <h2 id="build-next">What should I build next?</h2>
+        <p>I started BrushForge at my own painting desk. A lot of what’s in the app came from conversations with other painters. I’m adding more paint ranges and building new features with the community.</p>
+        <p>Missing a range? Still keeping track of something on a scrap of paper? I’d love to hear about it.</p>
+        <div class="bf-contribute"><a href="https://discord.gg/U9yD96BhA4" rel="noopener">Share an idea on Discord</a><a href="/guides/release-notes/">See what’s new</a></div>
+        <p class="bf-extra">In the Android app, you can also <a href="/features/recipes-projects/#community">share your miniatures and browse other painters’ recipes</a> with an account and an internet connection.</p>
+      </div>
+    </div></section>
+    <section class="bf-tools bf-start" data-install-zone><div class="content-shell">
+      <h2>Start with the paints on your desk.</h2>
+      <p>Add a few bottles and save a recipe while the mix is still fresh in your mind. BrushForge is free to start on Android, iPhone and iPad.</p>
+      <div class="content-actions"><a class="btn primary" href="/download/?from=feature" data-analytics-event="download_page_open" data-analytics-placement="feature_hub_final" data-analytics-page-family="feature">Download BrushForge</a><a class="btn" href="/the-story.html" data-analytics-event="story_open" data-analytics-placement="feature_hub_final">Read why I built it</a></div>
+    </div></section>
   </main>
   <footer class="footer"><div class="container footer-inner"><a href="/" class="brand"><img src="/assets/images/logo.jpg" class="logo" alt="" width="32" height="32"><span>BrushForge</span></a><div class="footer-links"><a href="/features/">Features</a><a href="/guides/">Guides</a><a href="/methodology/">Methodology</a><a href="/press/">Press</a><a href="/about.html">About</a><a href="/the-story.html" data-analytics-event="story_open" data-analytics-placement="shared_footer">Story</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div><div class="small">© 2026 BrushForge. Paint names and marks belong to their respective owners.</div></div></footer>
 </body>
